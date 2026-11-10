@@ -1,0 +1,14 @@
+# Learning log
+
+Honest record of who produced what. Used for truthful CV and interview statements.
+
+**Legend:** **Independent**: I wrote it without help · **Guided**: I wrote it after hints or review · **AI-generated**: written by Claude, reviewed by me
+
+| Date | Item | Authorship | Notes |
+|---|---|---|---|
+| 2026-11-09 | SUT (`sut/`: server, auth, simulated vehicle service, test hooks, UI) | AI-generated | Intentionally out of learning scope. May contain deliberate defects for the test suite to find. |
+| 2026-11-09 | `package.json`, `tsconfig.json`, `.nvmrc`, `.gitignore` (initial) | AI-generated | To review and explain in Phase 2 |
+| 2026-11-09 | Test strategy draft and 12 candidate scenarios | AI-generated (draft) | I review, extend and own the final version |
+| 2026-11-10 | Exploratory session: found the stale-connectivity defect after a failed refresh | Independent | Also noticed that sign-out/sign-in shows the correct state, which points to a front-end defect |
+| 2026-11-10 | Root cause of the stale-connectivity defect from the Network tab: no `GET /status` after `FAILED`, unlike `COMPLETED` | Guided | Hint: compare the requests after a failed and a successful refresh |
+| 2026-11-10 | UX proposal: "Last contact with vehicle" plus a separate last-attempt line | Guided idea, AI-written proposal | The idea and problem framing were mine; Claude wrote the proposal and acceptance criteria |

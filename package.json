@@ -1,0 +1,19 @@
+{
+  "name": "connected-services-qa",
+  "version": "0.1.0",
+  "private": true,
+  "description": "QA automation portfolio: Playwright + TypeScript tests for a fictional connected-vehicle service",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node sut/server.ts",
+    "start:test": "TEST_HOOKS=1 REFRESH_TIMEOUT_MS=3000 node sut/server.ts",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "typescript": "7.0.2"
+  }
+}

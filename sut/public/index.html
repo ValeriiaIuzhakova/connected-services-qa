@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Connected Services</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <h1>Connected Services</h1>
+      <button id="sign-out" type="button" hidden>Sign out</button>
+    </header>
+
+    <main>
+      <section id="sign-in-view" aria-labelledby="sign-in-heading" hidden>
+        <h2 id="sign-in-heading">Sign in</h2>
+        <p id="sign-in-message" role="alert"></p>
+        <form id="sign-in-form" novalidate>
+          <label for="username">Username</label>
+          <input id="username" name="username" autocomplete="username" required />
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required />
+          <button type="submit">Sign in</button>
+        </form>
+      </section>
+
+      <section id="dashboard-view" aria-labelledby="dashboard-heading" hidden>
+        <h2 id="dashboard-heading">My vehicles</h2>
+        <p id="dashboard-message" role="alert"></p>
+        <ul id="vehicle-list" class="vehicle-list"></ul>
+      </section>
+    </main>
+
+    <template id="vehicle-card-template">
+      <li>
+        <article class="vehicle-card">
+          <h3 class="nickname"></h3>
+          <p class="vin"></p>
+          <dl>
+            <dt>Connectivity</dt>
+            <dd class="connectivity"></dd>
+            <dt>Battery</dt>
+            <dd class="battery"></dd>
+            <dt>Last updated</dt>
+            <dd><time class="last-updated"></time></dd>
+          </dl>
+          <button class="refresh" type="button">Refresh status</button>
+          <p class="refresh-message" role="status"></p>
+        </article>
+      </li>
+    </template>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
