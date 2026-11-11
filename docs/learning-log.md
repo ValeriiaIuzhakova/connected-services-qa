@@ -11,4 +11,7 @@ Honest record of who produced what. Used for truthful CV and interview statement
 | 2026-11-09 | Test strategy draft and 12 candidate scenarios | AI-generated (draft) | I review, extend and own the final version |
 | 2026-11-10 | Exploratory session: found the stale-connectivity defect after a failed refresh | Independent | Also noticed that sign-out/sign-in shows the correct state, which points to a front-end defect |
 | 2026-11-10 | Root cause of the stale-connectivity defect from the Network tab: no `GET /status` after `FAILED`, unlike `COMPLETED` | Guided | Hint: compare the requests after a failed and a successful refresh |
-| 2026-11-10 | UX proposal: "Last contact with vehicle" plus a separate last-attempt line | Guided idea, AI-written proposal | The idea and problem framing were mine; Claude wrote the proposal and acceptance criteria |
+| 2026-11-10 | UX proposal: "Last contact with vehicle" plus a separate last-attempt line | Guided idea, AI-written proposal | The idea to create a UX proposal and not a defect, and problem framing were mine; Claude wrote the proposal and acceptance criteria |
+| 2026-11-11 | DEF-001 defect report | Guided | Written by me and revised after two review rounds with Claude |
+| 2026-11-11 | Code-level root cause in app.js | Guided | Found by me; hint from Claude: compare the success and failure branches |
+| 2026-11-11 | Single-run evidence with before/after API verification | Guided | Claude suggested the method; I carried it out |
