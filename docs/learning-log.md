@@ -15,3 +15,4 @@ Honest record of who produced what. Used for truthful CV and interview statement
 | 2026-11-11 | DEF-001 defect report | Guided | Written by me and revised after two review rounds with Claude |
 | 2026-11-11 | Code-level root cause in app.js | Guided | Found by me; hint from Claude: compare the success and failure branches |
 | 2026-11-11 | Single-run evidence with before/after API verification | Guided | Claude suggested the method; I carried it out |
+| 2026-11-12 | Phase 1 exercise: acceptance criteria, risks, API vs E2E answer | Independent | Written by me; revised after one review round with Claude |
