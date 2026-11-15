@@ -7,7 +7,7 @@ Honest record of who produced what. Used for truthful CV and interview statement
 | Date | Item | Authorship | Notes |
 |---|---|---|---|
 | 2026-11-09 | SUT (`sut/`: server, auth, simulated vehicle service, test hooks, UI) | AI-generated | Intentionally out of learning scope. May contain deliberate defects for the test suite to find. |
-| 2026-11-09 | `package.json`, `tsconfig.json`, `.nvmrc`, `.gitignore` (initial) | AI-generated | To review and explain in Phase 2 |
+| 2026-11-09 | `package.json`, `tsconfig.json`, `.nvmrc`, `.gitignore` (initial) | AI-generated | Reviewed and explained by me on 2026-11-15 in Phase 2 |
 | 2026-11-09 | Test strategy draft and 12 candidate scenarios | AI-generated (draft) | I review, extend and own the final version |
 | 2026-11-10 | Exploratory session: found the stale-connectivity defect after a failed refresh | Independent | Also noticed that sign-out/sign-in shows the correct state, which points to a front-end defect |
 | 2026-11-10 | Root cause of the stale-connectivity defect from the Network tab: no `GET /status` after `FAILED`, unlike `COMPLETED` | Guided | Hint: compare the requests after a failed and a successful refresh |
@@ -16,3 +16,6 @@ Honest record of who produced what. Used for truthful CV and interview statement
 | 2026-11-11 | Code-level root cause in app.js | Guided | Found by me; hint from Claude: compare the success and failure branches |
 | 2026-11-11 | Single-run evidence with before/after API verification | Guided | Claude suggested the method; I carried it out |
 | 2026-11-12 | Phase 1 exercise: acceptance criteria, risks, API vs E2E answer | Independent | Written by me; revised after one review round with Claude |
+| 2026-11-15 | Explained `package.json`, `tsconfig.json` and `.nvmrc` | Independent | Claude's review added: `engines` only warns; Node strips types without checking them. Claude spotted that local Node 22 didn't match .nvmrc (24); I fixed it with nvm use |
+| 2026-11-15 | npm install blocked: registry and lockfile fix | Guided | Claude diagnosed the 403 (a network filter blocked the public npm registry) and the stale hidden lockfile; I ran the fix (install through an internal registry mirror, then switch the lockfile back to the public registry) |
+| 2026-11-15 | Playwright install and dependency analysis | Independent | Explained devDependencies vs dependencies, the transitive packages, and why the lockfile diff is large; pinned the exact version after a hint |
