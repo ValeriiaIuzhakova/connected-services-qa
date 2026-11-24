@@ -1,5 +1,6 @@
 
 import { test, expect } from '@playwright/test';
+import type { TestUserResponse } from '../support/test-user.types.ts';
 
 test('new user signs in and sees an online vehicle', async ({ request, page }) => {
     const nickname = 'My QA Test Car';
@@ -24,12 +25,12 @@ test('new user signs in and sees an online vehicle', async ({ request, page }) =
     // Verify successful test data creation.
     expect(response.status()).toBe(201);
 
-    const user = await response.json();
+    const user: TestUserResponse = await response.json();
 
     expect(user.username).toBeTruthy();
     expect(user.password).toBeTruthy();
     expect(user.vehicles).toHaveLength(1);
-    expect(user.vehicles[0].nickname).toBe(nickname);
+    expect(user.vehicles[0]?.nickname).toBe(nickname);
 
     // Act: Sign in through the browser.
     await page.goto('/');
