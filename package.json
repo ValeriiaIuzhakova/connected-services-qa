@@ -9,13 +9,14 @@
   },
   "scripts": {
     "start": "node sut/server.ts",
-    "start:test": "TEST_HOOKS=1 REFRESH_TIMEOUT_MS=3000 node sut/server.ts",
+    "start:test": "cross-env TEST_HOOKS=1 REFRESH_TIMEOUT_MS=3000 node sut/server.ts",
     "typecheck": "tsc",
     "test": "playwright test"
   },
   "devDependencies": {
     "@playwright/test": "1.65.0",
     "@types/node": "24.19.2",
+    "cross-env": "^10.1.0",
     "typescript": "7.0.2"
   }
 }
