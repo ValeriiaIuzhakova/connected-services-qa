@@ -5,19 +5,15 @@ Update this file at the end of every working session: tick what's done and rewri
 
 ## Current step
 
-**Stage 3, API tests: typing the vehicles response, then test 2 of `tests/api/auth.spec.ts`.**
+**Stage 3, API tests: Access control — 403 FORBIDDEN (scenario 2).**
 
-1. In `tests/support/vehicle.types.ts` (currently empty): an interface for one vehicle in a list
-   (`vin`, `nickname`) and one for the `GET /api/vehicles` response (`{ vehicles: [...] }`).
-2. Reuse the vehicle interface in `TestUserResponse` (`tests/support/test-user.types.ts`) instead of
-   the inline shape.
-3. Type `body` in test 1 of `auth.spec.ts`. Check it: misspell `body.vehicels` and confirm
-   `npm run typecheck` fails.
-4. Test 2: `GET /api/vehicles` with no token returns 401 and the right error code. Does it need a
-   test user at all?
+1. Create two isolated users (A and B), each with their own vehicle.
+2. Use user A's token to request user B's vehicle status: `GET /api/vehicles/:vin/status`.
+3. Assert `403 FORBIDDEN`, checking both the HTTP status and error code.
+4. Repeat for `POST /api/vehicles/:vin/refresh` to verify that user A cannot modify user B's vehicle.
+5. Run typecheck, verify the assertions with a deliberate failure, and repeat the tests five times.
 
-The last commit is a WIP commit ("WIP: first API auth test..."). Replace or follow it with a proper
-commit once the auth tests are done.
+**Helper decision:** Wait until the 403 tests are implemented before extracting shared setup. Two-user scenarios will help identify what the helper actually needs to support. Keep the current duplication for now.
 
 ## Open items
 
@@ -26,7 +22,7 @@ commit once the auth tests are done.
 - [ ] E2E connectivity assertion uses `getByRole('definition').first()`, which depends on field
       order. Revisit when the card gets more tests. Possible accessibility observation: the UI gives
       no accessible link between a value and its label.
-- [ ] When user setup is repeated in several tests, extract a helper into `tests/support/`.
+- [ ] After the 403 tests, review repeated user creation and Bearer header setup. Extract helpers only where they improve readability and reduce duplication.
 
 ## Stages
 
@@ -46,8 +42,8 @@ commit once the auth tests are done.
 
 ### 3. API tests 🚧 (target: about 10 tests)
 - [x] Auth: valid token returns 200 (baseline)
-- [ ] Auth: no token returns 401 (scenario 3)
-- [ ] Auth: expired token returns 401, using `POST /__test/sessions/expire` (scenario 3)
+- [x] Auth: no token returns 401 (scenario 3)
+- [x] Auth: expired token returns 401, using `POST /__test/sessions/expire` (scenario 3)
 - [ ] Auth, optional: login with a wrong password returns 401; with the right one, 200 and a token
 - [ ] Access control: user A gets 403 on user B's vehicle, for status and refresh (scenario 2)
 - [ ] Validation: malformed VIN returns 400, unknown VIN returns 404, error body shape (scenario 10)
