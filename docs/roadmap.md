@@ -5,15 +5,18 @@ Update this file at the end of every working session: tick what's done and rewri
 
 ## Current step
 
-**Stage 3, API tests: Access control — 403 FORBIDDEN (scenario 2).**
+**Stage 3, API tests: Input validation and error responses (scenario 10).**
 
-1. Create two isolated users (A and B), each with their own vehicle.
-2. Use user A's token to request user B's vehicle status: `GET /api/vehicles/:vin/status`.
-3. Assert `403 FORBIDDEN`, checking both the HTTP status and error code.
-4. Repeat for `POST /api/vehicles/:vin/refresh` to verify that user A cannot modify user B's vehicle.
-5. Run typecheck, verify the assertions with a deliberate failure, and repeat the tests five times.
+1. Create `tests/api/validation.spec.ts` to keep input-validation tests separate from authentication and authorization.
+2. Test a malformed VIN with `GET /api/vehicles/:vin/status`. Expect `400 INVALID_VIN`.
+3. Test a correctly formatted but nonexistent VIN. Expect `404 VEHICLE_NOT_FOUND`.
+4. Use `createTestUser()` to obtain a valid token. Reuse `ApiErrorResponse` to verify the error body contains the expected code and a string message.
+5. Run typecheck and the API tests. Introduce a deliberate failure to verify the assertions, then repeat the tests five times.
 
-**Helper decision:** Wait until the 403 tests are implemented before extracting shared setup. Two-user scenarios will help identify what the helper actually needs to support. Keep the current duplication for now.
+**Design questions:**
+- How do we ensure the nonexistent VIN is valid in format but doesn't belong to an existing vehicle?
+- Should the same validation cases also cover `POST /refresh`?
+- Which error fields should be checked strictly, and which may legitimately change?
 
 ## Open items
 
@@ -22,7 +25,14 @@ Update this file at the end of every working session: tick what's done and rewri
 - [ ] E2E connectivity assertion uses `getByRole('definition').first()`, which depends on field
       order. Revisit when the card gets more tests. Possible accessibility observation: the UI gives
       no accessible link between a value and its label.
-- [ ] After the 403 tests, review repeated user creation and Bearer header setup. Extract helpers only where they improve readability and reduce duplication.
+- [x] Extracted repeated user creation into `createTestUser` in `tests/support/`.
+      Kept scenario-specific guards in the tests. Bearer headers remain explicit.
+- [ ] Investigate whether an unauthorized `POST /refresh` can start
+      a refresh despite returning 403. Black-box option: an online
+      vehicle with a short response delay and a distinct
+      `reportedBatteryPercent` makes a leaked refresh observable,
+      but proving absence requires waiting past the response delay.
+      Alternative: a read-only test hook to verify no refresh was created.
 
 ## Stages
 
@@ -45,7 +55,7 @@ Update this file at the end of every working session: tick what's done and rewri
 - [x] Auth: no token returns 401 (scenario 3)
 - [x] Auth: expired token returns 401, using `POST /__test/sessions/expire` (scenario 3)
 - [ ] Auth, optional: login with a wrong password returns 401; with the right one, 200 and a token
-- [ ] Access control: user A gets 403 on user B's vehicle, for status and refresh (scenario 2)
+- [x] Access control: user A gets 403 on user B's vehicle, for status and refresh (scenario 2)
 - [ ] Validation: malformed VIN returns 400, unknown VIN returns 404, error body shape (scenario 10)
 - [ ] Refresh state machine with `expect.poll`: online → COMPLETED, offline → FAILED,
       unresponsive → TIMED_OUT; unknown `refreshId` returns 404 (scenario 5)
