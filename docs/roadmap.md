@@ -5,18 +5,17 @@ Update this file at the end of every working session: tick what's done and rewri
 
 ## Current step
 
-**Stage 3, API tests: Input validation and error responses (scenario 10).**
+**Stage 3, API tests: Refresh state machine (scenario 5).**
 
-1. Create `tests/api/validation.spec.ts` to keep input-validation tests separate from authentication and authorization.
-2. Test a malformed VIN with `GET /api/vehicles/:vin/status`. Expect `400 INVALID_VIN`.
-3. Test a correctly formatted but nonexistent VIN. Expect `404 VEHICLE_NOT_FOUND`.
-4. Use `createTestUser()` to obtain a valid token. Reuse `ApiErrorResponse` to verify the error body contains the expected code and a string message.
-5. Run typecheck and the API tests. Introduce a deliberate failure to verify the assertions, then repeat the tests five times.
-
-**Design questions:**
-- How do we ensure the nonexistent VIN is valid in format but doesn't belong to an existing vehicle?
-- Should the same validation cases also cover `POST /refresh`?
-- Which error fields should be checked strictly, and which may legitimately change?
+1. Create a separate refresh API spec using isolated users and vehicle behavior configured
+   through the test hook.
+2. Cover `POST /refresh` returning `202 PENDING`, followed by `COMPLETED` for online,
+   `FAILED` for offline, and `TIMED_OUT` for unresponsive vehicles.
+3. Poll `GET /api/refresh/:refreshId` with `expect.poll`; avoid fixed sleeps.
+4. Check `404 REFRESH_NOT_FOUND` for an unknown refresh ID. Verify terminal states
+   remain unchanged in a separate check.
+5. Run typecheck, deliberate failure checks, and repeated execution before updating
+   the roadmap and learning log.
 
 ## Open items
 
@@ -33,6 +32,11 @@ Update this file at the end of every working session: tick what's done and rewri
       `reportedBatteryPercent` makes a leaked refresh observable,
       but proving absence requires waiting past the response delay.
       Alternative: a read-only test hook to verify no refresh was created.
+- [ ] DEF-002 (confirmed on `f5d7abe`, reproduced 5/5): after the fix, verify
+      status and refresh both reject 16-character VINs with `400 INVALID_VIN`;
+      remove conditional `test.fail()` and close the defect.
+- [ ] Review the fixed unknown-VIN test's white-box assumption if vehicle
+      generation changes or test hooks begin accepting caller-chosen VINs.
 
 ## Stages
 
@@ -56,7 +60,8 @@ Update this file at the end of every working session: tick what's done and rewri
 - [x] Auth: expired token returns 401, using `POST /__test/sessions/expire` (scenario 3)
 - [ ] Auth, optional: login with a wrong password returns 401; with the right one, 200 and a token
 - [x] Access control: user A gets 403 on user B's vehicle, for status and refresh (scenario 2)
-- [ ] Validation: malformed VIN returns 400, unknown VIN returns 404, error body shape (scenario 10)
+- [x] Validation: malformed VIN returns 400, unknown VIN returns 404, error body shape (scenario 10)
+      — four tests, including the confirmed expected failure DEF-002; checked 5/5 repeats
 - [ ] Refresh state machine with `expect.poll`: online → COMPLETED, offline → FAILED,
       unresponsive → TIMED_OUT; unknown `refreshId` returns 404 (scenario 5)
 - [ ] Terminal states never change (scenario 5)
